@@ -1,0 +1,43 @@
+
+#ifndef BIGINT_HPP
+# define BIGINT_HPP
+
+#include "iostream"
+#include "string"
+
+class bigint
+{
+    private:
+        std::string digits;
+
+    public:
+        bigint();
+        bigint(unsigned long long n);
+        bigint(const bigint& other);
+        ~bigint();
+
+        bigint& operator=(const bigint& other);
+
+        bigint  operator+(const bigint& other) const;
+        bigint& operator+=(const bigint& other);
+        bigint& operator++();
+        bigint  operator++(int);
+
+        bigint operator<<(int shift) const;
+        bigint operator>>(int shift) const;
+        bigint& operator<<=(int shift);
+        bigint& operator>>=(int shift);
+
+        bool operator<(const bigint& other) const;
+        bool operator<=(const bigint& other) const;
+        bool operator>(const bigint& other) const;
+        bool operator>=(const bigint& other) const;
+        bool operator==(const bigint& other) const;
+        bool operator!=(const bigint& other) const;
+
+        friend std::iostream& operator<<(const std::iostream& os, const bigint& num);
+
+        unsigned long long ullong() const;
+};
+
+#endif
