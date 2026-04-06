@@ -26,6 +26,7 @@ int main(int argc, char** argv)
     game_of_life(b, next, it);
     print_board(b);
     free_board(b);
+    free(next);
     return(0);
 }
 
