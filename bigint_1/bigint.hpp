@@ -23,10 +23,10 @@ class bigint
         bigint& operator++();
         bigint  operator++(int);
 
-        bigint operator<<(int shift) const;
-        bigint operator>>(int shift) const;
-        bigint& operator<<=(int shift);
-        bigint& operator>>=(int shift);
+        bigint operator<<(unsigned int shift) const;
+        bigint operator>>(const bigint& shift) const;
+        bigint& operator<<=(unsigned int shift);
+        bigint& operator>>=(const bigint& shift);
 
         bool operator<(const bigint& other) const;
         bool operator<=(const bigint& other) const;
@@ -35,7 +35,7 @@ class bigint
         bool operator==(const bigint& other) const;
         bool operator!=(const bigint& other) const;
 
-        friend std::iostream& operator<<(const std::iostream& os, const bigint& num);
+        friend std::ostream& operator<<(std::ostream& os, const bigint& num);
 
         unsigned long long ullong() const;
 };

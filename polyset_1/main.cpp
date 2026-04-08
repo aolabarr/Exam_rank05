@@ -1,6 +1,8 @@
 #include "searchable_bag.hpp"
 #include "searchable_array_bag.hpp"
 #include "searchable_tree_bag.hpp"
+#include "set.hpp"
+
 #include <iostream>
 
 int main(int argc, char **argv) {
@@ -22,16 +24,17 @@ int main(int argc, char **argv) {
     std::cout << t->has(atoi(argv[i]) - 1) << std::endl;
     std::cout << a->has(atoi(argv[i]) - 1) << std::endl;
   }
-
   t->clear();
   a->clear();
-
+  
   const searchable_array_bag tmp(static_cast<searchable_array_bag &>(*a));
   tmp.print();
   tmp.has(1);
 
   set sa(*a);
   set st(*t);
+
+
   for (int i = 1; i < argc; i++) {
     st.insert(atoi(argv[i]));
     sa.insert(atoi(argv[i]));
@@ -41,14 +44,8 @@ int main(int argc, char **argv) {
     sa.get_bag().print();
     st.print();
     sa.clear();
-    sa.insert(
-        (int[]){
-            1,
-            2,
-            3,
-            4,
-        },
-        4);
+    int arr[] = {1, 2, 3, 4};
+    sa.insert(arr, 4);
     std::cout << std::endl;
   }
 

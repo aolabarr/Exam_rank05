@@ -1,5 +1,6 @@
 
 # include "bigint.hpp"
+# include "iostream"
 
 bigint::bigint() : digits("0") {}
 
@@ -7,10 +8,14 @@ bigint::bigint(unsigned long long n)
 {
     if (n == 0)
         digits = "0";
-    else if (n > 0)
+    else
     {
-        digits = char('0' + (n % 10)) + digits;
-        n /= 10;
+        while(n)
+        {
+            digits = char('0' + (n % 10)) + digits;
+            n /= 10;
+        }
+        
     }
 }
 
@@ -30,19 +35,19 @@ bigint&  bigint::operator=(const bigint& other)
 bigint  bigint::operator+(const bigint& other) const
 {
     bigint result;
-
+    std::cout << "a";
     int carry = 0;
-    int i = this->digits.length() - 1;
+    int i = digits.length() - 1;
     int j = other.digits.length() - 1;
     while (i >= 0 || j >= 0 || carry)
     {
         int sum = carry;
-        if (i > 0)
+        if (i >= 0)
         {
             sum += digits[i] - '0';
             i--;
         }
-        if (j > 0)
+        if (j >= 0)
         {
             sum += digits[j] - '0';
             j--;
@@ -72,13 +77,14 @@ bigint  bigint::operator++(int)
     return temp;
 }
 
-bigint bigint::operator<<(int shift) const
+bigint bigint::operator<<(unsigned int shift) const
 {
-    bigint result = *this;;
-
     if (digits == "0")
         return *this;
-    int i = 0;
+    
+    bigint result = *this;
+    unsigned int i = 0;
+
     while(i < shift)
     {
         result.digits += '0';
@@ -87,28 +93,21 @@ bigint bigint::operator<<(int shift) const
     return result;
 }
 
-bigint bigint::operator>>(int shift) const
+bigint bigint::operator>>(const bigint& shift) const
 {
+    unsigned long long sh = shift.ullong();
     bigint result;
-
-    if (shift >= digits.length())
-    {
-        result.digits = "0";
-        return result;
-    }
-    result.digits = digits.substr(0,digits.length() - shift);
-    if (result.digits.empty())
-        result.digits = "0";
+    result.digits = digits.substr(0, digits.length() - sh);
     return result;
 }
 
-bigint& bigint::operator<<=(int shift)
+bigint& bigint::operator<<=(unsigned int shift)
 {
     *this = *this << shift;
     return *this;
 }
 
-bigint& bigint::operator>>=(int shift)
+bigint& bigint::operator>>=(const bigint& shift)
 {
     *this = *this >> shift;
     return *this;
@@ -154,5 +153,23 @@ bool bigint::operator!=(const bigint& other) const
     if (digits != other.digits)
         return true;
     return false;
+}
+
+std::ostream& operator<<(std::ostream& os, const bigint& num)
+{
+    os << num.digits;
+    return os;  
+}
+
+unsigned long long bigint::ullong() const
+{
+    unsigned long long result = 0;
+    unsigned long int i;
+    while(i < digits.length() - 1)
+    {
+        result = result * 10 + (digits[i] - '0');
+        i++;
+    }
+    return result;
 }
 

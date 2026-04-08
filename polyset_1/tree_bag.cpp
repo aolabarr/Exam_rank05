@@ -6,7 +6,7 @@ tree_bag::tree_bag() {
 }
 
 tree_bag::tree_bag(const tree_bag &src) {
-	tree = (tree_bag::node*)copy_node(src.tree);
+	tree = copy_node(src.tree);
 }
 
 tree_bag::~tree_bag() {
@@ -16,7 +16,7 @@ tree_bag::~tree_bag() {
 tree_bag &tree_bag::operator=(const tree_bag &src) {
 	if (this != &src) {
 		destroy_tree(tree);
-		tree = (tree_bag::node*)copy_node(src.tree);
+		tree = copy_node(src.tree);
 	}
 	return *this;
 }
@@ -105,7 +105,7 @@ void tree_bag::print_node(node *current) {
 	}
 }
 
-void *tree_bag::copy_node(node *current) {
+tree_bag::node *tree_bag::copy_node(node *current) {
 	if (current == nullptr) {
 		return nullptr;
 	} else {
