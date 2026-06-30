@@ -1,3 +1,5 @@
+*Estas soluciones de los exámenes de 42 han sido desarrollados por [aolabarr](https://github.com/aolabarr/aolabarr).*
+
 # Exámen Rank 05
 
 ### Repositorio con la resolución del exámen **Rank 05** del cursus de 42.
